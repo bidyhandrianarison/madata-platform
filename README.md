@@ -1,2 +1,67 @@
-# madata-platform
-Madagascar Data Platform — a hands-on data engineering project covering ingestion, data lake, dbt, Airflow, PySpark, Kafka and cloud deployment.
+# MaData Platform — Madagascar Data Platform
+
+A hands-on data engineering platform built around public datasets about Madagascar. The goal is to implement a complete, reproducible pipeline using professional engineering practices.
+
+> This is an independent technical project. It is not paid client work or employment experience.
+
+## Objectives
+- Ingest public data from reliable APIs.
+- Preserve immutable raw data with ingestion metadata.
+- Build clean, tested analytical models.
+- Orchestrate pipelines and monitor their execution.
+- Explore batch processing, streaming and cloud deployment.
+
+## Initial data sources
+World Bank API — country `MDG`:
+- Population: `SP.POP.TOTL`
+- GDP, current US$: `NY.GDP.MKTP.CD`
+- Unemployment (% of labor force): `SL.UEM.TOTL.ZS`
+
+## Planned stack
+Python, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
+
+## Architecture roadmap
+`Sources → Ingestion → Raw zone → Cleaned zone → dbt marts → Orchestration / Quality → Analytics`
+
+Streaming and cloud deployment are later-stage extensions, not prerequisites for the first working pipeline.
+
+## Repository layout (evolving)
+```text
+madata-platform/
+├── config/
+├── data/                 # local only; never commit datasets/secrets
+├── docs/
+├── logs/                 # local only
+├── src/
+│   ├── ingestion/
+│   └── utils/
+├── tests/
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## Local development
+1. Create and activate a Python virtual environment.
+2. Install dependencies from `requirements.txt`.
+3. Copy `.env.example` to `.env` when configuration is introduced.
+4. Run tests with `pytest`.
+
+Exact setup commands will be added with the first implementation ticket.
+
+## Engineering workflow
+- Work from a GitHub issue in a dedicated branch.
+- Keep commits focused and use clear commit messages.
+- Open a pull request and link the issue with `Closes #N`.
+- Add tests and update documentation with each feature.
+- Never commit credentials, `.env`, logs, or downloaded raw datasets.
+
+## Project management
+See the [GitHub Project Board](https://github.com/users/bidyhandrianarison/projects/2) for epics, sprint milestones and tickets.
+
+## Status
+Planning and repository setup. Implementation begins with Sprint 1: foundations and World Bank ingestion.
+
+## License
+To be selected once reuse and distribution requirements for the code and data are confirmed. Public datasets retain their own source licenses and terms.
