@@ -18,7 +18,9 @@ World Bank API — country `MDG`:
 - Unemployment (% of labor force): `SL.UEM.TOTL.ZS`
 
 ## Planned stack
-Python, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
+Python, uv, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
+
+**Python environment and dependency management:** [uv](https://docs.astral.sh/uv/) is the project standard. Dependencies are declared in `pyproject.toml` and exact resolved versions are tracked in `uv.lock`. We do not use `requirements.txt` as the primary dependency manifest.
 
 ## Architecture roadmap
 `Sources → Ingestion → Raw zone → Cleaned zone → dbt marts → Orchestration / Quality → Analytics`
@@ -38,17 +40,35 @@ madata-platform/
 ├── tests/
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
+├── pyproject.toml        # project metadata and dependencies
+├── uv.lock               # reproducible dependency lockfile
 └── README.md
 ```
 
 ## Local development
-1. Create and activate a Python virtual environment.
-2. Install dependencies from `requirements.txt`.
-3. Copy `.env.example` to `.env` when configuration is introduced.
-4. Run tests with `pytest`.
 
-Exact setup commands will be added with the first implementation ticket.
+Install uv using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
+
+```bash
+# Initialize the package project (once, if pyproject.toml does not exist)
+uv init --package
+
+# Add the runtime dependency needed for the World Bank API
+uv add requests
+
+# Add development tools
+uv add --dev pytest ruff
+
+# Create/synchronize the environment from the lockfile
+uv sync
+
+# Run tests in the managed environment
+uv run pytest
+```
+
+Add dependencies only when a project ticket requires them. For example, data-processing or storage libraries will be introduced in the relevant sprint, not pre-installed in the initial environment.
+
+Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, logs, local datasets or the `.venv/` directory.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.
