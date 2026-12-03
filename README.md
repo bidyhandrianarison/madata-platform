@@ -29,26 +29,45 @@ Streaming and cloud deployment are later-stage extensions, not prerequisites for
 ```text
 madata-platform/
 ├── config/
-├── data/                 # local only; never commit datasets/secrets
 ├── docs/
-├── logs/                 # local only
 ├── src/
-│   ├── ingestion/
-│   └── utils/
 ├── tests/
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
+├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
 ## Local development
-1. Create and activate a Python virtual environment.
-2. Install dependencies from `requirements.txt`.
-3. Copy `.env.example` to `.env` when configuration is introduced.
-4. Run tests with `pytest`.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if it is
+not already available, then synchronize the project environment:
 
-Exact setup commands will be added with the first implementation ticket.
+```bash
+uv sync
+```
+
+Run the test suite with:
+
+```bash
+uv run pytest
+```
+
+Run Ruff checks with:
+
+```bash
+uv run ruff check .
+```
+
+Dependencies are declared in `pyproject.toml` and resolved versions are
+tracked in `uv.lock`. Do not use `requirements.txt` as the primary dependency
+manifest.
+
+Copy `.env.example` to `.env` when environment configuration is introduced.
+Never commit `.env`, credentials, downloaded datasets, local data, or logs.
+
+The `config/` and `docs/` directories are part of the evolving project
+structure. Local data and logs must remain outside version control.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.

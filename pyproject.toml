@@ -1,0 +1,28 @@
+[project]
+name = "madata-platform"
+version = "0.1.0"
+description = "Madagascar public data platform"
+readme = "README.md"
+authors = [
+    { email = "bidyhandrianarison@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+madata-platform = "madata_platform:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
