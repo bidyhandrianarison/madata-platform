@@ -18,7 +18,9 @@ World Bank API — country `MDG`:
 - Unemployment (% of labor force): `SL.UEM.TOTL.ZS`
 
 ## Planned stack
-Python, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
+Python, uv, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
+
+**Python environment and dependency management:** [uv](https://docs.astral.sh/uv/) is the project standard. Dependencies are declared in `pyproject.toml` and exact resolved versions are tracked in `uv.lock`. We do not use `requirements.txt` as the primary dependency manifest.
 
 ## Architecture roadmap
 `Sources → Ingestion → Raw zone → Cleaned zone → dbt marts → Orchestration / Quality → Analytics`
@@ -29,45 +31,34 @@ Streaming and cloud deployment are later-stage extensions, not prerequisites for
 ```text
 madata-platform/
 ├── config/
+├── data/                 # local only; never commit datasets or secrets
 ├── docs/
+├── logs/                 # local only
 ├── src/
+│   └── madata_platform/
 ├── tests/
 ├── .env.example
 ├── .gitignore
-├── pyproject.toml
-├── uv.lock
+├── pyproject.toml        # project metadata and dependencies
+├── uv.lock               # reproducible dependency lockfile
 └── README.md
 ```
 
 ## Local development
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if it is
-not already available, then synchronize the project environment:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if it is not already available, then from the repository root synchronize the project environment:
 
 ```bash
 uv sync
 ```
 
-Run the test suite with:
+Run the test suite and Ruff checks with:
 
 ```bash
 uv run pytest
-```
-
-Run Ruff checks with:
-
-```bash
 uv run ruff check .
 ```
 
-Dependencies are declared in `pyproject.toml` and resolved versions are
-tracked in `uv.lock`. Do not use `requirements.txt` as the primary dependency
-manifest.
-
-Copy `.env.example` to `.env` when environment configuration is introduced.
-Never commit `.env`, credentials, downloaded datasets, local data, or logs.
-
-The `config/` and `docs/` directories are part of the evolving project
-structure. Local data and logs must remain outside version control.
+Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, or logs.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.
