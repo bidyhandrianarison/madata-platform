@@ -31,12 +31,11 @@ Streaming and cloud deployment are later-stage extensions, not prerequisites for
 ```text
 madata-platform/
 ├── config/
-├── data/                 # local only; never commit datasets/secrets
+├── data/                 # local only; never commit datasets or secrets
 ├── docs/
 ├── logs/                 # local only
 ├── src/
-│   ├── ingestion/
-│   └── utils/
+│   └── madata_platform/
 ├── tests/
 ├── .env.example
 ├── .gitignore
@@ -46,29 +45,20 @@ madata-platform/
 ```
 
 ## Local development
-
-Install uv using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if it is not already available, then from the repository root synchronize the project environment:
 
 ```bash
-# Initialize the package project (once, if pyproject.toml does not exist)
-uv init --package
-
-# Add the runtime dependency needed for the World Bank API
-uv add requests
-
-# Add development tools
-uv add --dev pytest ruff
-
-# Create/synchronize the environment from the lockfile
 uv sync
-
-# Run tests in the managed environment
-uv run pytest
 ```
 
-Add dependencies only when a project ticket requires them. For example, data-processing or storage libraries will be introduced in the relevant sprint, not pre-installed in the initial environment.
+Run the test suite and Ruff checks with:
 
-Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, logs, local datasets or the `.venv/` directory.
+```bash
+uv run pytest
+uv run ruff check .
+```
+
+Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, or logs.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.
