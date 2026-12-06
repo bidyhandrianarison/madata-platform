@@ -25,6 +25,9 @@ World Bank API — country `MDG`:
 - GDP, current US$: `NY.GDP.MKTP.CD`
 - Unemployment (% of labor force): `SL.UEM.TOTL.ZS`
 
+See the [World Bank API contract](docs/world-bank-api.md) for reproducible
+requests, response fields, indicator metadata, pagination and attribution.
+
 ## Planned stack
 Python, uv, SQL, PostgreSQL, Parquet, dbt, Airflow, Docker, PySpark, Kafka and AWS (cloud choices to be validated during implementation).
 
