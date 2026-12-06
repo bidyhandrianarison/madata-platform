@@ -4,6 +4,14 @@ A hands-on data engineering platform built around public datasets about Madagasc
 
 > This is an independent technical project. It is not paid client work or employment experience.
 
+## Start here — execution plan
+
+**Follow the ticket order in the [Execution Plan](docs/EXECUTION_PLAN.md).** It lists the exact issue sequence, prerequisites, sprint goals and exit criteria. Do not choose tickets by issue number.
+
+- [Execution Plan — ticket order and dependencies](docs/EXECUTION_PLAN.md)
+- [GitHub Project Board](https://github.com/users/bidyhandrianarison/projects/2)
+- [Sprint 1 — first ticket: verify #12](https://github.com/bidyhandrianarison/madata-platform/issues/12)
+
 ## Objectives
 - Ingest public data from reliable APIs.
 - Preserve immutable raw data with ingestion metadata.
@@ -31,8 +39,9 @@ Streaming and cloud deployment are later-stage extensions, not prerequisites for
 ```text
 madata-platform/
 ├── config/
-├── data/                 # local only; never commit datasets or secrets
+├── data/                 # local only; never commit datasets/secrets
 ├── docs/
+│   └── EXECUTION_PLAN.md # ticket order, prerequisites and sprint exit gates
 ├── logs/                 # local only
 ├── scripts/              # vérifications manuelles ponctuelles
 ├── src/
@@ -94,7 +103,7 @@ uv run python scripts/check_loggin.py
 Ce script est une démonstration ponctuelle. Les vérifications automatisées
 doivent être placées dans `tests/` et exécutées avec `uv run pytest`.
 
-Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, or logs.
+Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, logs, or the `.venv/` directory.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.
@@ -102,9 +111,6 @@ Add dependencies only when a project ticket requires them. Copy `.env.example` t
 - Open a pull request and link the issue with `Closes #N`.
 - Add tests and update documentation with each feature.
 - Never commit credentials, `.env`, logs, or downloaded raw datasets.
-
-## Project management
-See the [GitHub Project Board](https://github.com/users/bidyhandrianarison/projects/2) for epics, sprint milestones and tickets.
 
 ## Status
 Planning and repository setup. Implementation begins with Sprint 1: foundations and World Bank ingestion.
