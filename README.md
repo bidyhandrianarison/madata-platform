@@ -43,29 +43,67 @@ madata-platform/
 ├── docs/
 │   └── EXECUTION_PLAN.md # ticket order, prerequisites and sprint exit gates
 ├── logs/                 # local only
+├── scripts/              # vérifications manuelles ponctuelles
 ├── src/
-│   ├── ingestion/
-│   └── utils/
+│   └── madata_platform/
 ├── tests/
 ├── .env.example
 ├── .gitignore
-├── pyproject.toml
-├── uv.lock
+├── pyproject.toml        # project metadata and dependencies
+├── uv.lock               # reproducible dependency lockfile
 └── README.md
 ```
 
 ## Local development
-Install uv using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if it is not already available, then from the repository root synchronize the project environment:
 
 ```bash
-uv init --package
-uv add requests
-uv add --dev pytest ruff
 uv sync
-uv run pytest
 ```
 
-Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, logs, local datasets or the `.venv/` directory.
+Run the test suite and Ruff checks with:
+
+```bash
+uv run pytest
+uv run ruff check .
+```
+
+### Configuration et logs
+
+La configuration runtime est chargée par `madata_platform.config` depuis les
+variables d’environnement `MADATA_*`. En développement, copiez le modèle puis
+modifiez uniquement les valeurs locales nécessaires :
+
+```bash
+cp .env.example .env
+```
+
+Le logging est configuré explicitement par le code de démarrage :
+
+```python
+import logging
+
+from madata_platform.config import load_settings
+from madata_platform.logging_config import configure_logging
+
+
+settings = load_settings()
+configure_logging(settings)
+
+logger = logging.getLogger("madata_platform")
+logger.info("Application démarrée", extra={"event": "application_started"})
+```
+
+Pour effectuer une vérification manuelle du logging structuré, exécutez :
+
+```bash
+uv run python scripts/check_loggin.py
+```
+
+Ce script est une démonstration ponctuelle. Les vérifications automatisées
+doivent être placées dans `tests/` et exécutées avec `uv run pytest`.
+
+Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, logs, or the `.venv/` directory.
 
 ## Engineering workflow
 - Work from a GitHub issue in a dedicated branch.
