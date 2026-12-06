@@ -34,6 +34,7 @@ madata-platform/
 ├── data/                 # local only; never commit datasets or secrets
 ├── docs/
 ├── logs/                 # local only
+├── scripts/              # vérifications manuelles ponctuelles
 ├── src/
 │   └── madata_platform/
 ├── tests/
@@ -57,6 +58,41 @@ Run the test suite and Ruff checks with:
 uv run pytest
 uv run ruff check .
 ```
+
+### Configuration et logs
+
+La configuration runtime est chargée par `madata_platform.config` depuis les
+variables d’environnement `MADATA_*`. En développement, copiez le modèle puis
+modifiez uniquement les valeurs locales nécessaires :
+
+```bash
+cp .env.example .env
+```
+
+Le logging est configuré explicitement par le code de démarrage :
+
+```python
+import logging
+
+from madata_platform.config import load_settings
+from madata_platform.logging_config import configure_logging
+
+
+settings = load_settings()
+configure_logging(settings)
+
+logger = logging.getLogger("madata_platform")
+logger.info("Application démarrée", extra={"event": "application_started"})
+```
+
+Pour effectuer une vérification manuelle du logging structuré, exécutez :
+
+```bash
+uv run python scripts/check_loggin.py
+```
+
+Ce script est une démonstration ponctuelle. Les vérifications automatisées
+doivent être placées dans `tests/` et exécutées avec `uv run pytest`.
 
 Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, or logs.
 
