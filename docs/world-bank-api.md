@@ -17,6 +17,26 @@ métadonnées de pagination (`page`, `pages`, `per_page`, `total`, `lastupdated`
 puis le tableau des observations. Si `pages` est supérieur à 1, il faut demander
 les pages suivantes avec le paramètre `page`.
 
+## Utilisation depuis Python
+
+`fetch_indicator` renvoie les observations de toutes les pages sous forme de
+liste de dictionnaires. La taille de page est fixée à 100; le délai d’attente
+utilise `MADATA_HTTP_TIMEOUT` (30 secondes par défaut).
+
+```python
+from madata_platform.worldbank import fetch_indicator
+
+
+observations = fetch_indicator("MDG", "SP.POP.TOTL")
+
+for observation in observations:
+    print(observation["date"], observation["value"])
+```
+
+La fonction lève `HttpError` en cas d’erreur réseau ou de statut HTTP, et
+`ResponseParsingError` si la réponse est invalide. Les observations sont
+renvoyées en mémoire; leur persistance est traitée séparément.
+
 ## Indicateurs
 
 | Code | Libellé World Bank | Unité et interprétation |
