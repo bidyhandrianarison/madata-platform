@@ -31,7 +31,7 @@ Goal: a reproducible Python project and a tested first extraction from the World
 | 1 | [#11](https://github.com/bidyhandrianarison/madata-platform/issues/11) | Configuration, structured logging and error conventions | #12 complete. Establish shared configuration/logging patterns before ingestion code. |
 | 2 | [#10](https://github.com/bidyhandrianarison/madata-platform/issues/10) | World Bank API contract and indicator metadata | #12 complete; document endpoints, pagination/response shape and selected indicators before implementing extraction. |
 | 3 | [#13](https://github.com/bidyhandrianarison/madata-platform/issues/13) | Reusable World Bank indicator extraction | #10 and #11 complete. Implement the reusable API client/extractor. |
-| 4 | [#17](https://github.com/bidyhandrianarison/madata-platform/issues/17) | Immutable raw JSON and ingestion manifests | #13 complete. Persist the API response and metadata reproducibly. |
+| 4 | [#17](https://github.com/bidyhandrianarison/madata-platform/issues/17) | Immutable raw JSON and ingestion manifests ([plan et guide en français](plan-guide-issue-17.md)) | #13 complete. Persist the API response and metadata reproducibly. |
 | 5 | [#16](https://github.com/bidyhandrianarison/madata-platform/issues/16) | Ingestion tests, CLI and first live run | #13 and #17 complete. Validate the end-to-end first ingestion. |
 
 **Sprint 1 exit gate:** a clean environment can be recreated with `uv sync`; tests pass; the World Bank extraction runs; raw JSON and an ingestion manifest are saved locally; documentation explains how to reproduce the run.

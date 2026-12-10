@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Mapping
+from dataclasses import dataclass
 from urllib.parse import quote
 
 import requests
@@ -9,8 +10,16 @@ from .exceptions import HttpError, ResponseParsingError
 
 DEFAULT_PER_PAGE = 100
 Observation = dict[str, object]
+RequestParameters = dict[str, int | str]
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class WorldBankExtraction:
+    observations: list[Observation]
+    raw_responses: list[bytes]
+    request_parameters: list[RequestParameters]
 
 
 def _parse_page(payload: object, expected_page: int) -> tuple[int, list[Observation]]:
@@ -72,11 +81,16 @@ def _parse_page(payload: object, expected_page: int) -> tuple[int, list[Observat
 
 def _fetch_page(
     url: str, *, page: int, per_page: int, timeout: int
-) -> tuple[int, list[Observation]]:
+) -> tuple[int, list[Observation], bytes, RequestParameters]:
+    params: RequestParameters = {
+        "format": "json",
+        "page": page,
+        "per_page": per_page,
+    }
     try:
         response = requests.get(
             url,
-            params={"format": "json", "page": page, "per_page": per_page},
+            params=params,
             timeout=timeout,
         )
         response.raise_for_status()
@@ -95,10 +109,13 @@ def _fetch_page(
             "La réponse World Bank n'est pas un JSON valide"
         ) from exc
 
-    return _parse_page(payload, expected_page=page)
+    pages, observations = _parse_page(payload, expected_page=page)
+    return pages, observations, response.content, params
 
 
-def fetch_indicator(country_code: str, indicator_code: str) -> list[Observation]:
+def fetch_indicator_with_raw_responses(
+    country_code: str, indicator_code: str
+) -> WorldBankExtraction:
     country_code = country_code.strip()
     indicator_code = indicator_code.strip()
     if not country_code or not indicator_code:
@@ -111,15 +128,24 @@ def fetch_indicator(country_code: str, indicator_code: str) -> list[Observation]
         f"/indicator/{quote(indicator_code, safe='')}"
     )
 
-    pages, observations = _fetch_page(
+    pages, observations, raw_response, request_parameters = _fetch_page(
         url, page=1, per_page=DEFAULT_PER_PAGE, timeout=settings.http_timeout
     )
+    raw_responses = [raw_response]
+    all_request_parameters = [request_parameters]
 
     if pages == 0:
-        return observations
+        return WorldBankExtraction(
+            observations, raw_responses, all_request_parameters
+        )
 
     for page in range(2, pages + 1):
-        next_pages, next_observations = _fetch_page(
+        (
+            next_pages,
+            next_observations,
+            next_raw_response,
+            next_parameters,
+        ) = _fetch_page(
             url, page=page, per_page=DEFAULT_PER_PAGE, timeout=settings.http_timeout
         )
 
@@ -129,6 +155,8 @@ def fetch_indicator(country_code: str, indicator_code: str) -> list[Observation]
             )
 
         observations.extend(next_observations)
+        raw_responses.append(next_raw_response)
+        all_request_parameters.append(next_parameters)
 
     logger.info(
         "Extraction World Bank terminée",
@@ -138,4 +166,13 @@ def fetch_indicator(country_code: str, indicator_code: str) -> list[Observation]
             "indicator": indicator_code,
         },
     )
-    return observations
+    return WorldBankExtraction(
+        observations, raw_responses, all_request_parameters
+    )
+
+
+def fetch_indicator(country_code: str, indicator_code: str) -> list[Observation]:
+    """Renvoie les observations de toutes les pages pour compatibilité."""
+    return fetch_indicator_with_raw_responses(
+        country_code, indicator_code
+    ).observations
