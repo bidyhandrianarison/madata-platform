@@ -42,7 +42,7 @@ Goal: define storage conventions and persist normalized data in reusable formats
 
 | Order | Issue | Task | Prerequisite / exit condition |
 |---:|---|---|---|
-| 6 | [#15](https://github.com/bidyhandrianarison/madata-platform/issues/15) | Raw, cleaned and curated data lake conventions | Sprint 1 complete. Decide paths, naming, partitioning and zone responsibilities before implementing storage. |
+| 6 | [#15](https://github.com/bidyhandrianarison/madata-platform/issues/15) | Raw, cleaned and curated data lake conventions ([conventions](data-lake-conventions.md)) | Sprint 1 complete. Decide paths, naming, partitioning and zone responsibilities before implementing storage. |
 | 7 | [#14](https://github.com/bidyhandrianarison/madata-platform/issues/14) | Storage adapter and standard ingestion manifest | #15 and Sprint 1 ingestion outputs complete. |
 | 8 | [#21](https://github.com/bidyhandrianarison/madata-platform/issues/21) | Typed Parquet observations | Normalized observations and storage conventions available. |
 | 9 | [#20](https://github.com/bidyhandrianarison/madata-platform/issues/20) | Load curated observations into PostgreSQL | Normalized data contract and storage conventions available. |

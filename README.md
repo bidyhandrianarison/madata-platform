@@ -9,6 +9,7 @@ A hands-on data engineering platform built around public datasets about Madagasc
 **Follow the ticket order in the [Execution Plan](docs/EXECUTION_PLAN.md).** It lists the exact issue sequence, prerequisites, sprint goals and exit criteria. Do not choose tickets by issue number.
 
 - [Execution Plan — ticket order and dependencies](docs/EXECUTION_PLAN.md)
+- [Data lake conventions — zones, formats and retention](docs/data-lake-conventions.md)
 - [GitHub Project Board](https://github.com/users/bidyhandrianarison/projects/2)
 - [Sprint 1 — first ticket: verify #12](https://github.com/bidyhandrianarison/madata-platform/issues/12)
 
