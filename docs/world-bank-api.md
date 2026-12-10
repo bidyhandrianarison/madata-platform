@@ -37,6 +37,61 @@ La fonction lève `HttpError` en cas d’erreur réseau ou de statut HTTP, et
 `ResponseParsingError` si la réponse est invalide. Les observations sont
 renvoyées en mémoire; leur persistance est traitée séparément.
 
+`fetch_indicator_with_raw_responses` fournit les mêmes observations ainsi que
+le corps JSON brut de chaque page reçue et les paramètres utilisés pour chaque
+requête. `fetch_indicator` reste disponible pour les appels qui n’ont besoin
+que des observations.
+
+## Persistance des snapshots
+
+`save_snapshot` enregistre les corps JSON bruts reçus pour chaque page. Les
+fichiers conservent les métadonnées de pagination et les observations tels que
+renvoyés par l’API. Chaque appel crée un identifiant d’exécution unique afin de
+conserver les exécutions précédentes.
+
+Avec le répertoire de données par défaut (`data`), les fichiers sont rangés
+ainsi :
+
+```text
+data/raw/worldbank/<pays>/<indicateur>/<run_id>/
+├── responses/
+│   ├── page-001.json
+│   └── page-002.json
+└── manifest.json
+```
+
+Le manifeste JSON contient la source (`worldbank`), le pays, l’indicateur, les
+paramètres de chaque requête (`format`, `page`, `per_page`), l’identifiant et
+l’heure UTC de l’exécution, son statut, le nombre total d’observations et la
+liste des fichiers de réponse. Les chemins de `response_files` sont relatifs au
+dossier de l’exécution. Les snapshots sont locaux et ne doivent pas être
+ajoutés au dépôt Git.
+
+Exemple d’utilisation :
+
+```python
+from madata_platform.config import load_settings
+from madata_platform.raw_storage import save_snapshot
+from madata_platform.worldbank import fetch_indicator_with_raw_responses
+
+
+settings = load_settings()
+extraction = fetch_indicator_with_raw_responses("MDG", "SP.POP.TOTL")
+run_dir = save_snapshot(
+    extraction.observations,
+    raw_responses=extraction.raw_responses,
+    request_parameters=extraction.request_parameters,
+    data_dir=settings.data_dir,
+    country_code="MDG",
+    indicator_code="SP.POP.TOTL",
+)
+print(f"Snapshot enregistré dans {run_dir}")
+```
+
+Une nouvelle exécution crée un autre dossier; elle ne remplace donc pas le
+snapshot précédent. Les réponses et le manifeste sont d’abord écrits dans un
+dossier temporaire, puis celui-ci est renommé une fois l’écriture terminée.
+
 ## Indicateurs
 
 | Code | Libellé World Bank | Unité et interprétation |
