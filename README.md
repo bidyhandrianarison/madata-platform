@@ -106,6 +106,27 @@ uv run python scripts/check_loggin.py
 Ce script est une démonstration ponctuelle. Les vérifications automatisées
 doivent être placées dans `tests/` et exécutées avec `uv run pytest`.
 
+### Première ingestion World Bank
+
+Après avoir synchronisé l’environnement, lancez les trois indicateurs de
+Madagascar (`MDG`) avec :
+
+```bash
+uv run madata-platform
+```
+
+La commande interroge l’API World Bank et écrit un snapshot distinct avec les
+réponses JSON brutes et `manifest.json` sous
+`$MADATA_DATA_DIR/raw/worldbank/MDG/<indicateur>/<run_id>/`. Par défaut,
+`MADATA_DATA_DIR` vaut `data/`. Les fichiers de données restent locaux et ne
+doivent pas être commités. La commande affiche le chemin de chaque snapshot;
+elle termine avec un code non nul si au moins un indicateur échoue.
+
+Pour configurer le répertoire de données, le délai HTTP ou l’URL de l’API,
+définissez `MADATA_DATA_DIR`, `MADATA_HTTP_TIMEOUT` ou
+`MADATA_WORLDBANK_BASE_URL` (voir `.env.example`). Les tests automatisés
+simulent les appels réseau et ne contactent pas l’API.
+
 Add dependencies only when a project ticket requires them. Copy `.env.example` to `.env` when configuration is introduced. Never commit `.env`, credentials, downloaded datasets, local data, logs, or the `.venv/` directory.
 
 ## Engineering workflow
