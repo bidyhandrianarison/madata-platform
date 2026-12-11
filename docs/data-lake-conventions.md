@@ -44,6 +44,16 @@ utilisées dans les chemins doivent être validées avant écriture. Chaque sort
 dérivée devra inclure un manifeste donnant son schéma/version, la source raw,
 les paramètres de transformation, l’heure UTC et le nombre de lignes.
 
+## Manifeste d’ingestion raw
+
+Chaque snapshot raw inclut un `manifest.json` avec les champs communs suivants :
+`source`, `run_id`, `ingested_at` (heure UTC), `status`, `row_count`,
+`parameters` (paramètres des requêtes) et `response_files` (chemins relatifs au
+snapshot). Les champs propres à la source complètent ces métadonnées : pour
+World Bank, `country` et `indicator` identifient le jeu de données. Les sorties
+`cleaned` et `curated` suivent le manifeste décrit dans la section précédente,
+avec les informations de schéma et de transformation.
+
 ## Formats
 
 - **Raw** conserve les corps JSON reçus sans ré-encodage, ainsi que le
